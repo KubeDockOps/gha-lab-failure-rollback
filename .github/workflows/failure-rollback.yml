@@ -14,7 +14,7 @@ jobs:
 
       - name: Production Deployment
         id: deploy_step
-        run: ./scripts/deploy.sh
+        run: bash ./scripts/deploy.sh
 
       - name: Alert Engineering
         if: failure()
@@ -26,7 +26,7 @@ jobs:
 
       - name: Automatic Rollback
         if: failure() && steps.deploy_step.outcome == 'failure'
-        run: ./scripts/rollback.sh
+        run: i bash./scripts/rollback.sh
 
       - name: Cleanup
         if: always()
