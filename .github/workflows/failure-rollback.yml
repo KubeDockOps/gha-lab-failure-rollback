@@ -26,7 +26,7 @@ jobs:
 
       - name: Automatic Rollback
         if: failure() && steps.deploy_step.outcome == 'failure'
-        run: i bash./scripts/rollback.sh
+        run:  bash./scripts/rollback.sh
 
       - name: Cleanup
         if: always()
