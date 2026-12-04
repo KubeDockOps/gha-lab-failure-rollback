@@ -1,0 +1,37 @@
+name: Failure and Rollback Lab
+
+on:
+  workflow_dispatch:
+
+jobs:
+  deployment:
+    runs-on: ubuntu-latest
+
+    steps:
+
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Production Deployment
+        id: deploy_step
+        run: ./scripts/deploy.sh
+
+      - name: Alert Engineering
+        if: failure()
+        run: |
+          echo "================================="
+          echo "ALERT: Production deployment failed!"
+          echo "================================="
+          echo "Sending notification to engineering team..."
+
+      - name: Automatic Rollback
+        if: failure() && steps.deploy_step.outcome == 'failure'
+        run: ./scripts/rollback.sh
+
+      - name: Cleanup
+        if: always()
+        run: |
+          echo "================================="
+          echo "Cleanup"
+          echo "================================="
+          echo "Cleanup always runs."
